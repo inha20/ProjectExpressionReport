@@ -1,0 +1,22 @@
+=====================================
+  언어 표현 분석 리포트
+  ProjectExpressionReport v2.0
+=====================================
+분석 일시: {{ result.timestamp }}
+원문 길이: {{ result.source_length }}자
+총 토큰 수: {{ result.total_tokens }}
+고유 토큰 수: {{ result.unique_tokens }}
+=====================================
+{% for n, nr in result.ngram_results.items() %}
+── {{ n }}-gram 분석 결과 (상위 {{ nr.expressions|length }}개) ──
+{% if nr.expressions %}
+{% for expr, freq in nr.expressions %}
+  {{ loop.index }}. {{ expr }} → {{ freq }}회
+{% endfor %}
+{% else %}
+  (해당 데이터 없음)
+{% endif %}
+{% endfor %}
+=====================================
+  리포트 끝
+=====================================
