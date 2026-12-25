@@ -149,6 +149,9 @@ docker compose up -d --build
 접속: 화면 http://localhost:8501 , API 문서 http://localhost:8000/docs
 
 ### Kubernetes (minikube) + Argo CD
+> **이미지 공개 설정:** ghcr.io에 처음 게시한 패키지는 기본이 비공개라서 그대로 두면 Pod가 `ImagePullBackOff`가 됩니다.
+> GitHub 프로필 → Packages → `expressionreport` → Package settings → Change visibility → **Public** 으로 바꾼 뒤 배포하세요.
+
 ```bash
 kubectl create namespace expressionreport
 kubectl apply -f argocd-application.yaml   # Argo CD 설치 후
