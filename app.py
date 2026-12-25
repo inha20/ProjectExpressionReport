@@ -83,21 +83,21 @@ def main():
                     text = ""
 
     # ── 분석 실행 ──
-    # 버튼은 누른 그 순간에만 True라서 무엇을 분석했는지 기억해 둔다.
-    # 그래야 리포트를 내려받거나 리포트 형식을 바꿔도 결과가 남는다.
+    # 버튼은 누른 그 순간에만 True라서 무엇을 어떻게 분석했는지와 그 결과를 기억해 둔다.
+    # 그래야 리포트를 내려받거나 형식을 바꿔도 결과가 남고, 큰 파일을 다시 분석하지 않는다.
     request = (text, n_min, n_max, top_n)
     if st.button("🔍 표현 분석 시작", width="stretch"):
         if not text.strip():
             st.warning("⚠️ 텍스트를 입력하거나 파일을 업로드해 주세요.")
             return
-        st.session_state.analyzed = request
-
-    if st.session_state.get("analyzed") == request:
-        analyzer = ExpressionAnalyzer()
-        report_gen = ReportGenerator()
-
         with st.spinner("분석 중..."):
-            result = analyzer.analyze(text, n_gram_range=(n_min, n_max), top_n=top_n)
+            result = ExpressionAnalyzer().analyze(text, n_gram_range=(n_min, n_max), top_n=top_n)
+        st.session_state.analyzed = (request, result)
+
+    analyzed = st.session_state.get("analyzed")
+    if analyzed and analyzed[0] == request:
+        result = analyzed[1]
+        report_gen = ReportGenerator()
 
         st.success("✅ 분석 완료!")
 
