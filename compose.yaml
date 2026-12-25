@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    image: expressionreport:local
+    ports: ["8501:8501"]
+    restart: unless-stopped
+  api:
+    image: expressionreport:local
+    command: ["uvicorn", "api_server:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["8000:8000"]
+    depends_on: [web]
+    restart: unless-stopped

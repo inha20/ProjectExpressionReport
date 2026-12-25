@@ -139,3 +139,20 @@ API 서버 실행 후 (`python api_server.py`), Swagger 문서에서 테스트 �
 
 ---
 Developed for language habit correction and linguistic research.
+
+## 컨테이너·쿠버네티스 배포
+
+### Docker Compose
+```bash
+docker compose up -d --build
+```
+접속: 화면 http://localhost:8501 , API 문서 http://localhost:8000/docs
+
+### Kubernetes (minikube) + Argo CD
+```bash
+kubectl create namespace expressionreport
+kubectl apply -f argocd-application.yaml   # Argo CD 설치 후
+```
+Argo CD 없이 올리려면 `kubectl apply -n expressionreport -f k8s/`.
+
+새 버전 배포: PR 머지 → Actions가 `ghcr.io/inha20/expressionreport:<커밋 해시>` 게시 → `k8s/`의 이미지 태그를 바꾸는 PR 머지 → Argo CD 반영.
