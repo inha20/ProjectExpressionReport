@@ -51,6 +51,10 @@ def main():
     st.sidebar.markdown("**📖 리포트 다운로드**")
     report_format = st.sidebar.selectbox("리포트 형식", ["text", "html"])
 
+    # 후원 페이지는 새 탭에서 열린다
+    st.sidebar.markdown("---")
+    st.sidebar.link_button("💛 후원하기", "https://inha20.github.io/support/?from=expression")
+
     # ── 입력 ──
     input_method = st.radio("입력 방식 선택", ["직접 입력", "파일 업로드"], horizontal=True)
 
