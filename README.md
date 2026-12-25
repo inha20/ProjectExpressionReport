@@ -3,6 +3,12 @@
 쓴 글이나 발화 스크립트에서, 높은 빈도로 등장하는 표현을 분석하는 **구조화된 텍스트 분석 시스템**입니다.  
 언어습관 교정 및 언어정보학 연구에 활용할 수 있습니다.
 
+## 🔗 바로 써보기
+
+**https://expression-web.grayrock-7f616f78.koreacentral.azurecontainerapps.io**
+
+로그인 없이 바로 쓸 수 있습니다. 접속이 없으면 서버가 꺼지므로 첫 화면은 느릴 수 있고, 학생 크레딧으로 운영해서 예고 없이 중단될 수 있습니다. 배포 방법은 [ProjectWeatherCloth1의 Azure Container Apps 안내](https://github.com/inha20/ProjectWeatherCloth1#azure-container-apps)를 보세요.
+
 ## ✨ 주요 특징
 
 - **N-gram 분석**: 1~5-gram 범위의 빈번한 표현 추출
