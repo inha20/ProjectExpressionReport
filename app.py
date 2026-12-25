@@ -35,7 +35,9 @@ def main():
     setup_matplotlib_font()
 
     # 좁은 화면에서 낱말 중간이 끊기지 않게 한다
-    st.markdown("<style>h1, h2, h3, p { word-break: keep-all; }</style>", unsafe_allow_html=True)
+    # Streamlit의 기본 규칙이 더 구체적이라 !important가 필요하다
+    st.markdown("<style>h1, h2, h3, p { word-break: keep-all !important; overflow-wrap: break-word; }</style>",
+                unsafe_allow_html=True)
     st.title(f"{PAGE_ICON} 언어 표현 분석기")
     st.markdown(APP_DESCRIPTION)
 
