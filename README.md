@@ -5,9 +5,9 @@
 
 ## 🔗 바로 써보기
 
-**https://expression-web.grayrock-7f616f78.koreacentral.azurecontainerapps.io**
+**https://inha20.github.io/ProjectExpressionReport/**
 
-로그인 없이 바로 쓸 수 있습니다. 접속이 없으면 서버가 꺼지므로 첫 화면은 느릴 수 있고, 학생 크레딧으로 운영해서 예고 없이 중단될 수 있습니다. 배포 방법은 [ProjectWeatherCloth1의 Azure Container Apps 안내](https://github.com/inha20/ProjectWeatherCloth1#azure-container-apps)를 보세요.
+로그인 없이 바로 쓸 수 있습니다. 접속이 없으면 서버가 꺼지므로, 위 주소는 대기 화면에서 서버를 깨운 뒤(보통 30초) 앱으로 넘겨 줍니다. 학생 크레딧으로 운영해서 예고 없이 중단될 수 있습니다. 배포 방법은 [ProjectWeatherCloth1의 Azure Container Apps 안내](https://github.com/inha20/ProjectWeatherCloth1#azure-container-apps)를 보세요.
 
 ## ✨ 주요 특징
 
