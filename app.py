@@ -10,10 +10,11 @@ import matplotlib.font_manager as fm
 
 from config import (
     PAGE_TITLE, PAGE_ICON, TOP_N_MIN, TOP_N_MAX,
-    DEFAULT_TOP_N, NGRAM_LABELS, APP_DESCRIPTION, SUPPORTED_FILE_TYPES,
+    DEFAULT_TOP_N, NGRAM_LABELS, APP_DESCRIPTION, SUPPORTED_FILE_TYPES, MAX_FILE_SIZE_MB,
 )
 from analyzer import ExpressionAnalyzer
 from report_generator import ReportGenerator
+from text_file import decode_text
 
 # ── 페이지 설정 ──
 st.set_page_config(page_title=PAGE_TITLE, page_icon=PAGE_ICON, layout="wide")
@@ -33,6 +34,8 @@ def setup_matplotlib_font():
 def main():
     setup_matplotlib_font()
 
+    # 좁은 화면에서 낱말 중간이 끊기지 않게 한다
+    st.markdown("<style>h1, h2, h3, p { word-break: keep-all; }</style>", unsafe_allow_html=True)
     st.title(f"{PAGE_ICON} 언어 표현 분석기")
     st.markdown(APP_DESCRIPTION)
 
@@ -71,19 +74,30 @@ def main():
             type=SUPPORTED_FILE_TYPES,
         )
         if uploaded_file is not None:
-            text = uploaded_file.read().decode("utf-8")
+            if uploaded_file.size > MAX_FILE_SIZE_MB * 1024 * 1024:
+                st.error(f"⚠️ 파일은 {MAX_FILE_SIZE_MB}MB까지 올릴 수 있습니다.")
+            else:
+                text = decode_text(uploaded_file.getvalue())
+                if text is None:
+                    st.error("⚠️ 파일의 글자를 읽지 못했습니다. UTF-8로 다시 저장해서 올려 주세요.")
+                    text = ""
 
     # ── 분석 실행 ──
-    if st.button("🔍 표현 분석 시작", use_container_width=True):
+    # 버튼은 누른 그 순간에만 True라서 무엇을 어떻게 분석했는지와 그 결과를 기억해 둔다.
+    # 그래야 리포트를 내려받거나 형식을 바꿔도 결과가 남고, 큰 파일을 다시 분석하지 않는다.
+    request = (text, n_min, n_max, top_n)
+    if st.button("🔍 표현 분석 시작", width="stretch"):
         if not text.strip():
             st.warning("⚠️ 텍스트를 입력하거나 파일을 업로드해 주세요.")
             return
-
-        analyzer = ExpressionAnalyzer()
-        report_gen = ReportGenerator()
-
         with st.spinner("분석 중..."):
-            result = analyzer.analyze(text, n_gram_range=(n_min, n_max), top_n=top_n)
+            result = ExpressionAnalyzer().analyze(text, n_gram_range=(n_min, n_max), top_n=top_n)
+        st.session_state.analyzed = (request, result)
+
+    analyzed = st.session_state.get("analyzed")
+    if analyzed and analyzed[0] == request:
+        result = analyzed[1]
+        report_gen = ReportGenerator()
 
         st.success("✅ 분석 완료!")
 
@@ -111,7 +125,7 @@ def main():
                     col_table, col_chart = st.columns([1, 1.5])
 
                     with col_table:
-                        st.dataframe(df, use_container_width=True, hide_index=True)
+                        st.dataframe(df, width="stretch", hide_index=True)
 
                     with col_chart:
                         fig, ax = plt.subplots(figsize=(8, max(3, len(df) * 0.4)))
@@ -143,7 +157,7 @@ def main():
             data=report_content,
             file_name=f"expression_report.{file_ext}",
             mime=mime,
-            use_container_width=True,
+            width="stretch",
         )
 
 
